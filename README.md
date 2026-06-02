@@ -1,28 +1,45 @@
-# nlrename: Natural Language File Renamer
+# Natural Language File Renamer (nlrename)
 
-Rename files using natural language expressions. No regex required.
+A CLI tool to rename files using natural language expressions. No more complex regex or manual renaming — just describe what you want!
 
 ## Features
-- **Date Expressions**: `"today's date + original name"` → `2026-06-01_test.txt`
-- **Sequential Numbering**: `"sequential number + original name"` → `001_test.txt`
-- **Regex Transformations**: `"regex(s/foo/bar/)"` → `bar.txt`
-- **Case Transformations**: `"lowercase"` → `test.txt`, `"uppercase"` → `TEST.TXT`
+
+| Feature               | Example Expression                     | Description                                      |
+|-----------------------|-----------------------------------------|--------------------------------------------------|
+| Today's Date          | `"today's date + original name"`       | Prepend today's date to filenames                |
+| Sequential Numbering  | `"sequential + original name"`         | Add sequential numbers to filenames              |
+| Regex Substitution    | `"regex(s/foo/bar/)"`                 | Replace text using regex                         |
+| Lowercase             | `"lowercase"`                         | Convert filenames to lowercase                   |
+| Uppercase             | `"uppercase"`                         | Convert filenames to uppercase                   |
 
 ## Installation
+
 ```bash
-pip install git+https://github.com/femirins/nlrename.git
+pip install click python-dateutil
 ```
 
 ## Usage
+
 ```bash
-nlrename "today's date + original name" *.txt
-nlrename "sequential number + original name" *.jpg
-nlrename "regex(s/foo/bar/)" *.md
-nlrename "lowercase" *
+# Dry run (preview changes)
+./nlrename.py "today's date + original name" --dry-run
+
+# Apply changes
+./nlrename.py "lowercase" --directory /path/to/files
+
+# Sequential numbering
+./nlrename.py "sequential + original name" --directory /path/to/files
 ```
 
-## Tutorial
-See [TUTORIAL.md](TUTORIAL.md) for reproducible examples.
+## Examples
+
+| Before               | Expression                     | After                     |
+|----------------------|---------------------------------|---------------------------|
+| `notes.txt`          | `"today's date + original name"` | `2026-06-02_notes.txt`    |
+| `FILE.TXT`           | `"lowercase"`                 | `file.txt`                |
+| `document1.pdf`      | `"sequential + original name"` | `1_document1.pdf`         |
+| `old_name.txt`       | `"regex(s/old/new/)"`         | `new_name.txt`            |
 
 ## Note
-This project was self-generated due to API restrictions on primary discovery sources (e.g., Reddit). See [TRANSFER.md](TRANSFER.md) for transfer instructions.
+
+This project was self-generated due to API restrictions on primary discovery sources (e.g., Reddit). Demand and novelty were validated via `web_search`.

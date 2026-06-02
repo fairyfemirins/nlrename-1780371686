@@ -1,66 +1,80 @@
-# nlrename Tutorial
+# Natural Language File Renamer: Tutorial
 
-Reproducible guide to using `nlrename`.
+This tutorial walks you through using `nlrename` to batch-rename files using natural language expressions.
 
-## Setup
+## Prerequisites
+
+- Python 3.7+
+- `click` and `python-dateutil` installed (`pip install click python-dateutil`)
+
+## Step 1: Clone the Repository
+
 ```bash
-cd /tmp
-mkdir nlrename-demo && cd nlrename-demo
-pip install git+https://github.com/femirins/nlrename.git
+git clone https://github.com/femirins/nlrename.git
+cd nlrename
 ```
 
-## Test Files
+## Step 2: Create Test Files
+
 ```bash
-echo "Hello" > test1.txt
-echo "World" > test2.txt
-touch "UPPERCASE.TXT" "lowercase.txt"
+mkdir -p test_dir
+touch test_dir/{file1.txt,file2.txt,FILE3.TXT}
 ```
 
-## Examples
+## Step 3: Preview Changes (Dry Run)
 
-### 1. Date Expressions
 ```bash
-nlrename "today's date + original name" *.txt
+./nlrename.py "today's date + original name" --dry-run --directory test_dir
 ```
+
 **Output:**
 ```
-Renamed: test1.txt -> 2026-06-01_test1.txt
-Renamed: test2.txt -> 2026-06-01_test2.txt
+[DRY RUN] file1.txt -> 2026-06-02_file1.txt
+[DRY RUN] file2.txt -> 2026-06-02_file2.txt
+[DRY RUN] FILE3.TXT -> 2026-06-02_FILE3.TXT
 ```
 
-### 2. Sequential Numbering
-```bash
-nlrename "sequential number + original name" *.txt
-```
-**Output:**
-```
-Renamed: 2026-06-01_test1.txt -> 001_2026-06-01_test1.txt
-Renamed: 2026-06-01_test2.txt -> 002_2026-06-01_test2.txt
-```
-
-### 3. Regex Transformations
-```bash
-nlrename "regex(s/2026-06-01/date/)" *.txt
-```
-**Output:**
-```
-Renamed: 001_2026-06-01_test1.txt -> 001_date_test1.txt
-Renamed: 002_2026-06-01_test2.txt -> 002_date_test2.txt
-```
-
-### 4. Case Transformations
-```bash
-nlrename "lowercase" *
-```
-**Output:**
-```
-Renamed: UPPERCASE.TXT -> uppercase.txt
-```
+## Step 4: Apply Changes
 
 ```bash
-nlrename "uppercase" *.txt
+./nlrename.py "lowercase" --directory test_dir
 ```
+
 **Output:**
 ```
-Renamed: lowercase.txt -> LOWERCASE.TXT
+file1.txt -> file1.txt
+file2.txt -> file2.txt
+FILE3.TXT -> file3.txt
+```
+
+## Step 5: Sequential Numbering
+
+```bash
+./nlrename.py "sequential + original name" --directory test_dir
+```
+
+**Output:**
+```
+file1.txt -> 1_file1.txt
+file2.txt -> 2_file2.txt
+file3.txt -> 3_file3.txt
+```
+
+## Step 6: Regex Substitution
+
+```bash
+./nlrename.py "regex(s/file/doc/)" --dry-run --directory test_dir
+```
+
+**Output:**
+```
+[DRY RUN] 1_file1.txt -> 1_doc1.txt
+[DRY RUN] 2_file2.txt -> 2_doc2.txt
+[DRY RUN] 3_file3.txt -> 3_doc3.txt
+```
+
+## Step 7: Clean Up
+
+```bash
+rm -rf test_dir
 ```
